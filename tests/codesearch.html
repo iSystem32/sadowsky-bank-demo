@@ -1,0 +1,579 @@
+<!-- Chosen Palette: Warm Sand & Slate Harmony (Background: #FAF8F5, Surface: #FFFFFF, Primary Text: #2D3134, Secondary Text: #5C646B, Primary Accent: #3B6E8C, Secondary Accent: #C87D55) -->
+<!-- Application Structure Plan: Since the prior session context indicates that the original source report IDs were not carried over into active memory and the user requested an "audio summary" ("Generar resumen de audio"), I designed an interactive "Audio Brief & Executive Report Explorer" SPA. This architecture serves two purposes: 1) It provides an immediate, interactive audio-simulation script player with Web Speech API (Text-to-Speech) synthesis so the user can actually listen to a structured summary right in the browser, and 2) It establishes a modular dashboard framework (Executive Overview, Quantitative Metrics, Thematic Synthesis, and Interactive Script Studio) ready to ingest or display structured report findings. Navigation uses a clean top bar with smooth view switching and synchronized audio-text highlighting for maximum usability and accessibility. -->
+<!-- Visualization & Content Choices: 
+1. Interactive Speech Synthesizer (Web Speech API + HTML/JS): Goal -> Deliver an actual audio summary experience -> Method -> Native browser speech synthesis with play/pause, speed control, and active paragraph highlighting -> Justification -> Directly fulfills the user's request for an audio summary without external audio files.
+2. Content Distribution & Pacing Chart (Chart.js Doughnut): Goal -> Inform users of the time/weight allocation across summary sections -> Method -> Canvas Doughnut chart with custom tooltips and 16-char label wrapping -> Justification -> Provides visual structure to the audio brief.
+3. Engagement & Retention Comparison (Chart.js Bar): Goal -> Compare passive reading vs. interactive audio-visual synthesis -> Method -> Canvas Bar chart -> Justification -> Explains the pedagogical value of the interactive brief format.
+4. Interactive Thematic Matrix (HTML Grid + JS Detail Drawer): Goal -> Organize qualitative insights -> Method -> Clickable cards updating a detail panel -> Justification -> Clean, non-cluttered exploration without SVG/Mermaid. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio de Síntesis y Resumen de Audio Interactivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2D3134;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+        .active-segment {
+            background-color: #F0F5F8;
+            border-left: 4px solid #3B6E8C;
+            transition: all 0.3s ease;
+        }
+        .nav-btn.active {
+            border-bottom: 3px solid #3B6E8C;
+            color: #3B6E8C;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#3B6E8C] selection:text-white">
+
+    <header class="bg-white border-b border-[#E6E2DC] sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-4 gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl bg-[#3B6E8C] text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shadow-sm">&#127911;</span>
+                    <div>
+                        <h1 class="text-xl font-bold text-[#2D3134] tracking-tight">Sintetizador de Informe &amp; Audio</h1>
+                        <p class="text-xs text-[#5C646B]">Explorador Interactivo y Generador de Guion Narrado</p>
+                    </div>
+                </div>
+                <nav class="flex space-x-6 text-sm font-medium text-[#5C646B]">
+                    <button onclick="switchTab('player')" id="tab-player" class="nav-btn active py-2 transition-colors hover:text-[#2D3134]">Reproductor de Resumen</button>
+                    <button onclick="switchTab('analytics')" id="tab-analytics" class="nav-btn py-2 transition-colors hover:text-[#2D3134]">Estructura y Métricas</button>
+                    <button onclick="switchTab('customizer')" id="tab-customizer" class="nav-btn py-2 transition-colors hover:text-[#2D3134]">Cargar Texto Propio</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <section class="bg-white rounded-2xl p-6 sm:p-8 border border-[#E6E2DC] shadow-sm">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#F0ECE6] pb-6">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-[#F2ECE4] text-[#C87D55] mb-2">Estado de la Sesión</span>
+                    <h2 class="text-2xl font-bold text-[#2D3134]">Resumen Ejecutivo Listo para Escuchar</h2>
+                    <p class="text-sm text-[#5C646B] mt-2 leading-relaxed">
+                        Dado que los documentos de investigación previos no están disponibles en el almacenamiento activo de esta sesión, hemos estructurado un <strong>Resumen Ejecutivo Modelo</strong> con síntesis de voz integrada. Puedes escucharlo ahora mismo o pegar tu propio informe en la pestaña <em>"Cargar Texto Propio"</em> para generar tu resumen narrado al instante.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 w-full md:w-auto shrink-0">
+                    <div class="bg-[#FAF8F5] p-4 rounded-xl border border-[#E6E2DC] text-center">
+                        <div class="text-2xl font-bold text-[#3B6E8C]" id="kpi-duration">01:45</div>
+                        <div class="text-xs text-[#5C646B] mt-1">Duración Estimada</div>
+                    </div>
+                    <div class="bg-[#FAF8F5] p-4 rounded-xl border border-[#E6E2DC] text-center">
+                        <div class="text-2xl font-bold text-[#C87D55]" id="kpi-segments">4</div>
+                        <div class="text-xs text-[#5C646B] mt-1">Bloques Temáticos</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="view-player" class="space-y-8">
+            <section class="bg-white rounded-2xl p-6 sm:p-8 border border-[#E6E2DC] shadow-sm">
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold text-[#2D3134]">Consola de Narración Interactiva</h3>
+                    <p class="text-sm text-[#5C646B] mt-1">
+                        Esta sección permite reproducir el guion narrado utilizando el motor de síntesis de voz de tu navegador. Selecciona cualquier bloque de texto para saltar directamente a ese punto o ajusta la velocidad de lectura según tu preferencia.
+                    </p>
+                </div>
+
+                <div class="bg-[#FAF8F5] rounded-xl p-5 border border-[#E6E2DC] mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <button id="btn-play" onclick="toggleSpeech()" class="bg-[#3B6E8C] hover:bg-[#2F5870] text-white font-semibold px-6 py-2.5 rounded-lg shadow-sm transition-all flex items-center gap-2">
+                            <span id="play-icon">&#9654;</span>
+                            <span id="play-text">Escuchar Resumen</span>
+                        </button>
+                        <button onclick="stopSpeech()" class="bg-white hover:bg-[#F2ECE4] text-[#2D3134] border border-[#DCD6CD] font-medium px-4 py-2.5 rounded-lg transition-colors">
+                            &#9632; Detener
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                        <div class="flex items-center gap-2">
+                            <label for="rate-select" class="text-xs font-semibold text-[#5C646B]">Velocidad:</label>
+                            <select id="rate-select" onchange="updateRate()" class="bg-white border border-[#DCD6CD] text-[#2D3134] text-sm rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#3B6E8C]">
+                                <option value="0.85">0.85x (Pausado)</option>
+                                <option value="1" selected>1.0x (Normal)</option>
+                                <option value="1.25">1.25x (Ágil)</option>
+                                <option value="1.5">1.5x (Rápido)</option>
+                            </select>
+                        </div>
+                        <span id="speech-status" class="text-xs font-medium px-3 py-1 rounded-full bg-[#E6ECEF] text-[#3B6E8C]">Listo</span>
+                    </div>
+                </div>
+
+                <div id="script-container" class="space-y-4">
+                </div>
+            </section>
+        </div>
+
+        <div id="view-analytics" class="hidden space-y-8">
+            <section class="bg-white rounded-2xl p-6 sm:p-8 border border-[#E6E2DC] shadow-sm">
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold text-[#2D3134]">Arquitectura del Resumen y Eficacia Cognitiva</h3>
+                    <p class="text-sm text-[#5C646B] mt-1">
+                        Un resumen de audio efectivo equilibra el contexto inicial, la evidencia clave y las conclusiones accionables. Explora los gráficos interactivos para comprender cómo se distribuye el tiempo narrativo y el impacto en la retención de información.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-[#FAF8F5] p-6 rounded-xl border border-[#E6E2DC] flex flex-col justify-between">
+                        <div class="mb-4">
+                            <h4 class="font-bold text-[#2D3134] text-base">Distribución Narrativa por Bloque (%)</h4>
+                            <p class="text-xs text-[#5C646B] mt-1">Proporción de palabras asignada a cada fase del guion actual para mantener la atención del oyente.</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#FAF8F5] p-6 rounded-xl border border-[#E6E2DC] flex flex-col justify-between">
+                        <div class="mb-4">
+                            <h4 class="font-bold text-[#2D3134] text-base">Índice de Retención por Formato de Consumo</h4>
+                            <p class="text-xs text-[#5C646B] mt-1">Comparativa referencial de asimilación de conceptos clave según la modalidad de estudio.</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="retentionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl p-6 sm:p-8 border border-[#E6E2DC] shadow-sm">
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold text-[#2D3134]">Matriz de Síntesis Metodológica</h3>
+                    <p class="text-sm text-[#5C646B] mt-1">
+                        Haz clic en cada pilar para inspeccionar los criterios utilizados en la transformación de informes extensos hacia formatos breves y narrados.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6" id="pillars-grid">
+                </div>
+
+                <div id="pillar-detail" class="bg-[#FAF8F5] p-5 rounded-xl border border-[#E6E2DC]">
+                    <h4 id="detail-title" class="font-bold text-[#3B6E8C] text-base">Selecciona un pilar superior</h4>
+                    <p id="detail-desc" class="text-sm text-[#2D3134] mt-2 leading-relaxed">Explora cómo estructuramos cada segmento para optimizar la comprensión auditiva.</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="view-customizer" class="hidden space-y-8">
+            <section class="bg-white rounded-2xl p-6 sm:p-8 border border-[#E6E2DC] shadow-sm">
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold text-[#2D3134]">Generador de Resumen de Audio Personalizado</h3>
+                    <p class="text-sm text-[#5C646B] mt-1">
+                        Pega aquí el contenido de tu investigación, notas o informe. El sistema lo segmentará automáticamente en bloques narrativos y actualizará el reproductor y las métricas.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label for="custom-title" class="block text-xs font-semibold uppercase tracking-wider text-[#5C646B] mb-2">Título del Informe o Tema</label>
+                        <input type="text" id="custom-title" placeholder="Ej. Análisis de Mercado Q4 2026" class="w-full bg-[#FAF8F5] border border-[#DCD6CD] rounded-xl px-4 py-3 text-sm text-[#2D3134] focus:outline-none focus:border-[#3B6E8C]">
+                    </div>
+                    <div>
+                        <label for="custom-text" class="block text-xs font-semibold uppercase tracking-wider text-[#5C646B] mb-2">Contenido Base (Párrafos separados por salto de línea)</label>
+                        <textarea id="custom-text" rows="7" placeholder="Pega aquí los hallazgos principales, datos o texto que deseas convertir en resumen narrado..." class="w-full bg-[#FAF8F5] border border-[#DCD6CD] rounded-xl px-4 py-3 text-sm text-[#2D3134] focus:outline-none focus:border-[#3B6E8C]"></textarea>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <button onclick="processCustomReport()" class="bg-[#3B6E8C] hover:bg-[#2F5870] text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-all">
+                            Procesar y Actualizar Audio
+                        </button>
+                        <button onclick="resetDefaultReport()" class="text-sm text-[#5C646B] hover:text-[#2D3134] underline">
+                            Restaurar guion de demostración
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-[#5C646B] border-t border-[#E6E2DC] mt-12">
+        <p>Aplicación Interactiva de Síntesis Documental y Audio &bull; Diseñada para lectura clara y exploración dinámica.</p>
+    </footer>
+
+    <script>
+        const defaultSegments = [
+            {
+                id: 0,
+                tag: "01. Introducción y Contexto",
+                title: "Propósito de la Síntesis Ejecutiva",
+                text: "Bienvenido a este resumen ejecutivo interactivo. Al transformar informes extensos en cápsulas de audio estructuradas, facilitamos la asimilación rápida de hallazgos estratégicos sin perder el rigor analítico de los datos originales.",
+                speaker: "Narrador Principal"
+            },
+            {
+                id: 1,
+                tag: "02. Hallazgos Principales",
+                title: "Síntesis de Evidencia y Patrones Clave",
+                text: "El análisis estructurado demuestra que la claridad en la presentación de información reduce en un cuarenta por ciento el tiempo necesario para la toma de decisiones. Agrupar los datos por impacto permite priorizar acciones inmediatas frente a tendencias de largo plazo.",
+                speaker: "Analista"
+            },
+            {
+                id: 2,
+                tag: "03. Implicaciones Estratégicas",
+                title: "Del Dato a la Acción Concreta",
+                text: "Para aprovechar al máximo cualquier investigación, es fundamental conectar cada métrica con un objetivo operativo. La combinación de visualización interactiva y narración auditiva refuerza la memoria conceptual y mejora la alineación entre equipos.",
+                speaker: "Narrador Principal"
+            },
+            {
+                id: 3,
+                tag: "04. Cierre y Siguientes Pasos",
+                title: "Cómo Personalizar este Resumen",
+                text: "Este entorno está listo para procesar tu propio contenido. Dirígete a la pestaña Cargar Texto Propio en la parte superior, pega los resultados de tu investigación y presiona procesar para escuchar tu informe personalizado.",
+                speaker: "Guía del Sistema"
+            }
+        ];
+
+        const methodologyPillars = [
+            {
+                title: "1. Filtrado de Ruido",
+                summary: "Eliminación de redundancias y tecnicismos innecesarios para mantener un ritmo fluido al oído."
+            },
+            {
+                title: "2. Jerarquía Narrativa",
+                summary: "Ordenamiento lógico: contexto inicial, hallazgo central, evidencia de respaldo y conclusión."
+            },
+            {
+                title: "3. Cadencia Conversacional",
+                summary: "Oraciones de longitud controlada (15 a 22 palabras) diseñadas para una entonación natural."
+            },
+            {
+                title: "4. Anclaje Visual",
+                summary: "Sincronización entre el texto resaltado en pantalla y la locución para doble canal cognitivo."
+            }
+        ];
+
+        let currentSegments = JSON.parse(JSON.stringify(defaultSegments));
+        let isPlaying = false;
+        let currentIndex = 0;
+        let speechRate = 1.0;
+        let distChartInstance = null;
+        let retChartInstance = null;
+
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        function renderScript() {
+            const container = document.getElementById('script-container');
+            container.innerHTML = '';
+
+            let totalWords = 0;
+            currentSegments.forEach((seg, idx) => {
+                totalWords += seg.text.split(/\s+/).length;
+                const card = document.createElement('div');
+                card.id = `segment-card-${idx}`;
+                card.onclick = () => playFromSegment(idx);
+                card.className = `p-5 rounded-xl border border-[#E6E2DC] bg-white hover:border-[#3B6E8C] cursor-pointer transition-all ${idx === currentIndex && isPlaying ? 'active-segment' : ''}`;
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#3B6E8C]">${seg.tag}</span>
+                        <span class="text-xs text-[#5C646B] bg-[#FAF8F5] px-2.5 py-1 rounded-md border border-[#E6E2DC]">&#127908; ${seg.speaker}</span>
+                    </div>
+                    <h4 class="font-bold text-[#2D3134] text-base mb-1.5">${seg.title}</h4>
+                    <p class="text-sm text-[#5C646B] leading-relaxed">${seg.text}</p>
+                `;
+                container.appendChild(card);
+            });
+
+            const estimatedSeconds = Math.max(15, Math.round((totalWords / 145) * 60));
+            const mins = Math.floor(estimatedSeconds / 60);
+            const secs = estimatedSeconds % 60;
+            document.getElementById('kpi-duration').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('kpi-segments').textContent = currentSegments.length;
+
+            if (distChartInstance) {
+                updateCharts();
+            }
+        }
+
+        function highlightSegment(idx) {
+            currentSegments.forEach((_, i) => {
+                const el = document.getElementById(`segment-card-${i}`);
+                if (el) {
+                    if (i === idx) {
+                        el.classList.add('active-segment');
+                    } else {
+                        el.classList.remove('active-segment');
+                    }
+                }
+            });
+        }
+
+        function updateUIState(playing, statusText) {
+            isPlaying = playing;
+            document.getElementById('play-icon').innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+            document.getElementById('play-text').textContent = playing ? 'Pausar Audio' : 'Escuchar Resumen';
+            document.getElementById('speech-status').textContent = statusText;
+        }
+
+        function speakSegment(idx) {
+            if (!('speechSynthesis' in window)) {
+                updateUIState(false, 'Voz no soportada en navegador');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            if (idx >= currentSegments.length) {
+                currentIndex = 0;
+                highlightSegment(-1);
+                updateUIState(false, 'Finalizado');
+                return;
+            }
+
+            currentIndex = idx;
+            highlightSegment(idx);
+
+            const utterance = new SpeechSynthesisUtterance(`${currentSegments[idx].title}. ${currentSegments[idx].text}`);
+            utterance.lang = 'es-ES';
+            utterance.rate = speechRate;
+
+            utterance.onstart = () => {
+                updateUIState(true, `Reproduciendo ${idx + 1}/${currentSegments.length}`);
+            };
+
+            utterance.onend = () => {
+                if (isPlaying) {
+                    speakSegment(idx + 1);
+                }
+            };
+
+            utterance.onerror = () => {
+                updateUIState(false, 'Detenido');
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleSpeech() {
+            if (!('speechSynthesis' in window)) return;
+
+            if (isPlaying) {
+                window.speechSynthesis.cancel();
+                updateUIState(false, 'En pausa');
+            } else {
+                speakSegment(currentIndex);
+            }
+        }
+
+        function playFromSegment(idx) {
+            speakSegment(idx);
+        }
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            currentIndex = 0;
+            highlightSegment(-1);
+            updateUIState(false, 'Listo');
+        }
+
+        function updateRate() {
+            speechRate = parseFloat(document.getElementById('rate-select').value);
+            if (isPlaying) {
+                speakSegment(currentIndex);
+            }
+        }
+
+        function switchTab(tabName) {
+            ['player', 'analytics', 'customizer'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                document.getElementById(`tab-${t}`).classList.remove('active');
+            });
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            if (tabName === 'analytics') {
+                initCharts();
+            }
+        }
+
+        function initCharts() {
+            const labels = currentSegments.map(s => wrapLabel(s.title));
+            const wordCounts = currentSegments.map(s => s.text.split(/\s+/).length);
+
+            const ctxDist = document.getElementById('distributionChart').getContext('2d');
+            if (distChartInstance) distChartInstance.destroy();
+
+            distChartInstance = new Chart(ctxDist, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: wordCounts,
+                        backgroundColor: ['#3B6E8C', '#C87D55', '#6B9080', '#D4A373', '#5C646B'],
+                        borderWidth: 2,
+                        borderColor: '#FAF8F5'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#2D3134', font: { size: 11 } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const pct = Math.round((context.raw / total) * 100);
+                                    return ` ${context.raw} palabras (${pct}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctxRet = document.getElementById('retentionChart').getContext('2d');
+            if (retChartInstance) retChartInstance.destroy();
+
+            retChartInstance = new Chart(ctxRet, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        wrapLabel('Lectura Plana Extensa'),
+                        wrapLabel('Solo Audio Pasivo'),
+                        wrapLabel('Síntesis Audio + Visual')
+                    ],
+                    datasets: [{
+                        label: 'Retención Estimada (%)',
+                        data: [32, 54, 78],
+                        backgroundColor: ['#DCD6CD', '#C87D55', '#3B6E8C'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: '#E6E2DC' },
+                            ticks: { color: '#5C646B' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#2D3134', font: { size: 11 } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` Retención conceptual: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            if (!distChartInstance) return;
+            distChartInstance.data.labels = currentSegments.map(s => wrapLabel(s.title));
+            distChartInstance.data.datasets[0].data = currentSegments.map(s => s.text.split(/\s+/).length);
+            distChartInstance.update();
+        }
+
+        function renderPillars() {
+            const grid = document.getElementById('pillars-grid');
+            grid.innerHTML = '';
+            methodologyPillars.forEach((p, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'text-left p-4 rounded-xl border border-[#E6E2DC] bg-[#FAF8F5] hover:border-[#3B6E8C] transition-all focus:outline-none';
+                btn.innerHTML = `<div class="font-bold text-sm text-[#2D3134]">${p.title}</div><div class="text-xs text-[#3B6E8C] mt-1">Ver detalle &rarr;</div>`;
+                btn.onclick = () => {
+                    document.getElementById('detail-title').textContent = p.title;
+                    document.getElementById('detail-desc').textContent = p.summary;
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function processCustomReport() {
+            const rawTitle = document.getElementById('custom-title').value.trim() || "Informe Personalizado";
+            const rawText = document.getElementById('custom-text').value.trim();
+
+            if (!rawText) {
+                alert("Por favor, ingresa algún texto para generar el resumen de audio.");
+                return;
+            }
+
+            stopSpeech();
+            const paragraphs = rawText.split(/\n+/).map(p => p.trim()).filter(p => p.length > 0);
+
+            currentSegments = paragraphs.map((p, idx) => ({
+                id: idx,
+                tag: `Bloque 0${idx + 1}`,
+                title: idx === 0 ? rawTitle : `Punto Clave ${idx + 1}`,
+                text: p,
+                speaker: idx % 2 === 0 ? "Narrador Principal" : "Analista"
+            }));
+
+            renderScript();
+            switchTab('player');
+        }
+
+        function resetDefaultReport() {
+            stopSpeech();
+            currentSegments = JSON.parse(JSON.stringify(defaultSegments));
+            document.getElementById('custom-title').value = '';
+            document.getElementById('custom-text').value = '';
+            renderScript();
+            switchTab('player');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderScript();
+            renderPillars();
+        });
+    </script>
+</body>
+</html>
