@@ -88,3 +88,86 @@ Ya con esto tienes tu repo completo:
 - `setup.sh` para crear todo en automático
 - `README.md` con el comando de 1 línea
 - `app.py`, `requirements.txt`, `.env.example`, `.gitignore` sin tokens reales
+
+
+
+#README.md 
+
+
+`README.md` completo ya listo para tu `flask-tutorial`.
+
+Copia y pégalo en `README.md` en la raíz:
+# Flask Tutorial - flaskr
+
+Blog demo con Flask. Crear, editar y borrar posts con login.
+
+DEMO ONLY - No es producción.
+
+## Estructura
+
+/home/user/Projects/flask-tutorial
+├── flaskr/
+│   ├── *init*.py
+│   ├── http://db.py
+│   ├── http://schema.sql
+│   ├── http://auth.py
+│   ├── http://blog.py
+│   ├── templates/
+│   └── static/style.css
+├── tests/
+├── http://pyproject.toml
+└── http://README.md
+
+## Cómo correrlo
+
+```bash
+cd /home/user/Projects/flask-tutorial
+source .venv/bin/activate
+pip install -e .
+flask --app flaskr init-db
+flask --app flaskr run --debug
+Abre: http://127.0.0.1:5000
+
+## Estilo / Lighting CSS
+
+El estilo está en `flaskr/static/style.css`.
+
+Usa fondo oscuro con lighting amarillo + azul, tarjeta de cristal y botón con glow.
+
+Fuente usada:
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+No usamos `BlinkMacSystemFont` solo, porque en Windows/Linux marca `[!]` al no existir.
+
+## Dependencias por sistema operativo
+
+Usamos `platform_system` para instalar paquetes solo donde se necesitan:
+
+- `platform_system == "Windows"` -> Solo en Windows
+- `platform_system == "Linux"` -> Solo en Linux
+- `platform_system == "Darwin"` -> Solo en Mac
+
+Ejemplo en `pyproject.toml`:
+dependencies = [
+    "flask",
+    "colorama; platform_system == 'Windows'",
+]
+Diferencia importante:
+- `platform_system == "Windows"` -> pregunta el nombre del SO: `Windows`, `Linux`, `Darwin`
+- `sys_platform == "win32"` -> pregunta el identificador interno de Python: `win32`, `linux`, `darwin`
+
+No mezclarlos. Si usas `platform_system`, usa `Windows` con mayúscula.
+
+Ejemplo combinado:
+dependencies = [
+    "flask",
+    "waitress; platform_system == 'Windows' and python_version >= '3.10'",
+]
+## Tests
+pytest
+## Notas
+
+- Base de datos SQLite local, se borra con `init-db`.
+- No subir `.env` ni secretos reales a GitHub.
+- Token demo, si lo usas, debe expirar en 5 minutos y ser PLACEHOLDER.
+
+Guarda y ya queda tu repo documentado.
