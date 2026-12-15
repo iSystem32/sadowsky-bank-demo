@@ -1,0 +1,89 @@
+2026-12-14 20:51:43.273 [warning] [Window] Ignoring the error while validating workspace folder vscode-vfs://github/iSystem32/sadowsky-bank-demo - ENOPRO: No file system provider found for resource 'vscode-vfs://github/iSystem32/sadowsky-bank-demo'
+2026-12-14 20:51:43.385 [warning] [Window] Via 'product.json#extensionEnabledApiProposals' extension 'ms-vscode.remote-repositories' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+2026-12-14 20:51:43.386 [warning] [Window] Via 'product.json#extensionEnabledApiProposals' extension 'github.vscode-pull-request-github' wants API proposal 'agentsWindowActivation' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+2026-12-14 20:51:43.386 [warning] [Window] Via 'product.json#extensionEnabledApiProposals' extension 'github.remotehub' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+2026-12-14 20:51:44.030 [warning] [Window] Creation of workbench contribution 'workbench.contrib.remoteStatusIndicator' took 21ms.
+2026-12-14 20:51:44.088 [info] [Window] [RemoteAgentHost] Reconciling: desired=[], current=[]
+2026-12-14 20:51:44.117 [info] [Window] [AgentHost:remote] Initializing (remoteAuthority=none)
+2026-12-14 20:51:44.117 [warning] [Window] [AgentHost:remote] No remote agent connection available. Not connecting.
+2026-12-14 20:51:45.626 [info] [Window] Found additional builtin extension gallery resources in env ["https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-server/1.5.4/extension","https://github.vscode-unpkg.net/GitHub/codespaces/1.18.17/extension","https://github.vscode-unpkg.net/GitHub/remotehub/0.66.0/extension","https://github.vscode-unpkg.net/GitHub/vscode-pull-request-github/0.186.0/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode/0.0.75/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/azure-repos/0.40.0/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-explorer/0.5.0/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-kotlin/0.0.8/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-cpp/0.0.7/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-python/0.0.7/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-c-sharp/0.0.8/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-rust/0.0.8/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-java/0.0.8/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-php/0.0.8/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-typescript/0.0.7/extension","https://ms-vscode.vscode-unpkg.net/ms-vscode/anycode-go/0.0.8/extension"]
+2026-12-14 20:51:46.851 [error] [Window] Extension 'ms-vscode.remote-repositories' wants API proposal 'timeline' but that proposal DOES NOT EXIST. Likely, the proposal has been finalized (check 'vscode.d.ts') or was abandoned.
+2026-12-14 20:51:47.020 [info] [Window] Placing extension(s) vscode.git-base, vscode.github-authentication, ms-vscode.anycode, GitHub.remotehub, GitHub.vscode-pull-request-github, ms-vscode.azure-repos, ms-vscode.remote-repositories on a separate extension host.
+2026-12-14 20:51:50.068 [warning] [Window] [CopilotCliAgentPluginDiscovery] Failed to read runtime plugin inventory Runtime plugin inventory is unavailable.
+2026-12-14 20:51:51.171 [warning] [Window] [CopilotCliAgentPluginDiscovery] Failed to read runtime plugin inventory Runtime plugin inventory is unavailable.
+2026-12-14 20:51:52.343 [error] [Window] [Extension Host] TypeError: Cannot redefine property: name
+	at defineProperty (<anonymous>)
+	at n (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:3:45)
+	at 2031 (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:3:20301)
+	at Function.__webpack_require__ (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:35:36236)
+	at async getAICore (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:36:5586)
+	at async oneDataSystemClientFactory (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:36:6443)
+2026-12-14 20:51:52.745 [info] [Window] [AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+2026-12-14 20:51:53.167 [error] [Window] TypeError: Cannot read properties of undefined (reading 'onDidChangeTimeline')
+	at lP.registerTimelineProvider (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/api/worker/extensionHostWorkerMain.js?vscode-coi=2:284:94919)
+	at Object.registerTimelineProvider (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/api/worker/extensionHostWorkerMain.js?vscode-coi=2:284:170196)
+	at Qc.ensureProviderRegistration (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:176:3669)
+	at Qc.onProvidersChanged (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:176:1194)
+	at k._deliver (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/api/worker/extensionHostWorkerMain.js?vscode-coi=2:28:3606)
+	at k.fire (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/api/worker/extensionHostWorkerMain.js?vscode-coi=2:28:3924)
+	at fa.register (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:63:5308)
+	at Object.registerVirtualProviderService (https://github.vscode-unpkg.net/GitHub/remotehub/0.66.0/extension/dist/browser/extension.js#vscode-extension:630:52051)
+	at eval (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:195:13325)
+2026-12-14 20:51:53.174 [warning] [Window] [CopilotCliAgentPluginDiscovery] Failed to read runtime plugin inventory Runtime plugin inventory is unavailable.
+2026-12-14 20:51:53.217 [error] [Window] TypeError: Cannot read properties of undefined (reading 'onDidChangeTimeline')
+	at lP.registerTimelineProvider (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/api/worker/extensionHostWorkerMain.js?vscode-coi=2:284:94919)
+	at Object.registerTimelineProvider (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/api/worker/extensionHostWorkerMain.js?vscode-coi=2:284:170196)
+	at Qc.ensureProviderRegistration (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:176:3669)
+	at Qc.onProvidersChanged (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:176:1194)
+	at k._deliver (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/api/worker/extensionHostWorkerMain.js?vscode-coi=2:28:3606)
+	at k.fire (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/api/worker/extensionHostWorkerMain.js?vscode-coi=2:28:3924)
+	at fa.register (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:63:5308)
+	at Object.registerVirtualProviderService (https://github.vscode-unpkg.net/GitHub/remotehub/0.66.0/extension/dist/browser/extension.js#vscode-extension:630:52169)
+	at eval (https://ms-vscode.vscode-unpkg.net/ms-vscode/remote-repositories/0.44.0/extension/dist/browser/extension.js#vscode-extension:195:13325)
+2026-12-14 20:51:53.347 [error] [Window] [Extension Host] TypeError: Cannot redefine property: name
+	at defineProperty (<anonymous>)
+	at n (https://github.vscode-unpkg.net/GitHub/remotehub/0.66.0/extension/dist/browser/extension.js#vscode-extension:3:146)
+	at 2031 (https://github.vscode-unpkg.net/GitHub/remotehub/0.66.0/extension/dist/browser/extension.js#vscode-extension:3:25695)
+	at Function.__webpack_require__ (https://github.vscode-unpkg.net/GitHub/remotehub/0.66.0/extension/dist/browser/extension.js#vscode-extension:35:36439)
+	at async getAICore (https://github.vscode-unpkg.net/GitHub/remotehub/0.66.0/extension/dist/browser/extension.js#vscode-extension:94:21244)
+	at async oneDataSystemClientFactory (https://github.vscode-unpkg.net/GitHub/remotehub/0.66.0/extension/dist/browser/extension.js#vscode-extension:94:22101)
+2026-12-14 20:51:53.886 [info] [Window] Updating additional builtin extensions cache
+2026-12-14 20:51:58.506 [warning] [Window] [CopilotCliAgentPluginDiscovery] Failed to read runtime plugin inventory Runtime plugin inventory is unavailable.
+2026-12-14 20:51:58.507 [warning] [Window] [CopilotCliAgentPluginDiscovery] Runtime plugin inventory retry limit reached.
+2026-12-14 20:51:58.508 [info] [Window] [AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+2026-12-14 20:52:04.321 [info] [Window] [RemoteAgentHost] Reconciling: desired=[], current=[]
+2026-12-14 20:52:04.742 [info] [Window] [RemoteAgentHost] Reconciling: desired=[], current=[]
+2026-12-14 20:52:06.666 [info] [Window] Settings Sync: Account status changed from uninitialized to unavailable
+2026-12-14 20:52:08.047 [warning] [Window] Creation of workbench contribution 'workbench.contrib.userDataSync.workbench' took 116ms.
+2026-12-14 20:52:08.666 [info] [Cloud Changes] Resuming cloud changes, reason: cloud changes enabled...
+2026-12-14 20:52:08.666 [info] [Cloud Changes] Checking for pending cloud changes...
+2026-12-14 20:52:08.668 [info] [Cloud Changes] Searching for existing authentication session with ID 8d6c9c98870e796a
+2026-12-14 20:52:08.688 [info] [Cloud Changes] Found existing authentication session with ID 8d6c9c98870e796a
+2026-12-14 20:52:09.432 [info] [Cloud Changes] Aborting resuming edit session as no edit session content is available to be applied
+2026-12-14 20:52:12.221 [warning] [Window] [GitService][openRepository] GitExtension delegate is not set after 10 seconds. Cannot open repository.
+2026-12-14 20:52:39.831 [error] [Window] Error: Unable to read file 'vscode-vfs://github+7b2276223a312c22726566223a7b2274797065223a322c226964223a2264303035363538663564383933363764373336663537643362613666663766316562626237356233227d7d/iSystem32/sadowsky-bank-demo/files/cache/111058041' (Error: Unable to resolve nonexistent file 'vscode-vfs://github+7b2276223a312c22726566223a7b2274797065223a322c226964223a2264303035363538663564383933363764373336663537643362613666663766316562626237356233227d7d/iSystem32/sadowsky-bank-demo/files/cache/111058041')
+    at wFe.restoreReadError (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:6272:156497)
+    at wFe.doReadFileStream (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:6272:156277)
+    at async Cbi.doRead (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:6275:32441)
+    at async Cbi.readStream (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:6275:32204)
+    at async S3.resolveFromFile (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:2028:18356)
+    at async S3.resolve (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:2028:14310)
+    at async yUt.doResolve (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:6275:27670)
+    at async kT.doResolveAsText (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:2845:20282)
+    at async Promise.all (index 0)
+    at async gl.createModel (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:948:19487)
+    at async gl.resolve (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:948:19259)
+    at async vU.setInput (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:1277:95571)
+    at async Ddt.doSetInput (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:1289:111974)
+    at async Ddt.doOpenEditor (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:1289:109759)
+    at async Ddt.openEditor (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:1289:108705)
+    at async https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:1402:81586
+    at async Bk.withEditorActionsPending (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:1402:81349)
+    at async https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:1283:1996
+2026-12-14 20:53:22.869 [info] [Window] [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+2026-12-14 20:53:24.108 [error] [Window] CodeExpectedError: No default agent contributed
+    at kwt.activateDefaultAgent (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:3389:36425)
+    at async kwt.initializeSession (https://main.vscode-cdn.net/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/out/vs/workbench/workbench.web.main.internal.js:3389:36151)
+2026-12-14 20:53:24.333 [info] [Window] [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/OGE4NDc4OTEtMzA1Yy00NTQ5LWE2YWItNDExMTNmYzExM2E5" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+2026-12-14 20:53:24.960 [info] [Window] [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/OGE4NDc4OTEtMzA1Yy00NTQ5LWE2YWItNDExMTNmYzExM2E5" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+2026-12-14 20:56:05.260 [info] [Window] [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/OGE4NDc4OTEtMzA1Yy00NTQ5LWE2YWItNDExMTNmYzExM2E5" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
